@@ -61,9 +61,9 @@ A file that does not fit is skipped and smaller ones after it are still tried.
 
 ## Token counts
 
-Real tokenizers need a vocabulary file of a few megabytes. I wanted something that works offline right after install, so `tokens.py` cuts the text into word parts, numbers, punctuation and line breaks, and gives each kind a weight.
+Real tokenizers need a vocabulary file of a few megabytes. This tool should work offline right after install, so `tokens.py` cuts the text into word parts, numbers, punctuation and line breaks, and gives each kind a weight.
 
-I fitted the weights on 242 files (Python, JS, Markdown, JSON, CSS, HTML, TypeScript) against OpenAI's `o200k_base`, then measured on 242 other files:
+The weights are fitted on 242 files (Python, JS, Markdown, JSON, CSS, HTML, TypeScript) against OpenAI's `o200k_base`, then measured on 242 other files:
 
 | Method | Average error | 9 of 10 files are within |
 |---|---:|---:|
@@ -90,7 +90,7 @@ Other models use other tokenizers and can be 10 to 20% higher for the same text.
 - Comment stripping covers Python and C-like languages. A `//` inside a JavaScript regex can confuse it, so do not use the output as source code.
 - Files are packed whole. It does not cut a large file into its important functions.
 
-[Repomix](https://github.com/yamadashy/repomix) is the bigger tool for this and has more output styles. I made this one because I wanted a hard token limit with ranking, in plain Python.
+[Repomix](https://github.com/yamadashy/repomix) is the bigger tool for this and has more output styles. This one has a hard token limit with ranking, in plain Python.
 
 ## Tests
 
